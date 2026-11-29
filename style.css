@@ -700,7 +700,7 @@ select:focus-visible {
 }
 @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
-.footer-brand .logo-img { height: 34px; filter: brightness(0) invert(1); margin-bottom: 0.9rem; }
+.footer-brand .logo-img { height: 34px; border-radius: 8px; margin-bottom: 0.9rem; }
 .footer-brand p { color: rgba(255, 255, 255, 0.6); font-size: 0.9rem; max-width: 32ch; }
 .footer-col h3 {
   color: #fff;
