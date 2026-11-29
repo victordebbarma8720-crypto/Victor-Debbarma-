@@ -14,6 +14,9 @@
   --color-bg: #fcfaff;
   --color-surface: #ffffff;
   --color-surface-alt: #f5f2fd;
+  --bg-sky-main: #dff3ff;
+  --bg-sky-soft: #b9e5ff;
+  --bg-sky-highlight: #eaf8ff;
   --color-text: #1e1b2e;
   --color-text-muted: #5b5770;
   --color-border: #e6e1f5;
@@ -50,10 +53,32 @@ body {
   margin: 0;
   font-family: var(--font-base);
   color: var(--color-text);
-  background: var(--color-bg);
+  background: linear-gradient(180deg, var(--bg-sky-highlight) 0%, var(--bg-sky-main) 45%, var(--bg-sky-soft) 100%);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Soft flowing wave layers behind all page content (decorative only) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  background:
+    radial-gradient(ellipse 85% 38% at 12% 10%, rgba(185, 229, 255, 0.55) 0%, rgba(185, 229, 255, 0) 70%),
+    radial-gradient(ellipse 100% 36% at 88% 42%, rgba(234, 248, 255, 0.70) 0%, rgba(234, 248, 255, 0) 72%),
+    radial-gradient(ellipse 90% 40% at 18% 78%, rgba(185, 229, 255, 0.50) 0%, rgba(185, 229, 255, 0) 70%);
+}
+body::after {
+  background:
+    radial-gradient(ellipse 95% 34% at 50% 28%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(ellipse 100% 40% at 75% 95%, rgba(185, 229, 255, 0.45) 0%, rgba(185, 229, 255, 0) 72%);
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -80,7 +105,7 @@ input, textarea, select { font: inherit; }
   padding-inline: 1.25rem;
 }
 .section { padding-block: var(--space-xl); }
-.section-alt { background: var(--color-surface-alt); }
+.section-alt { background: transparent; }
 .section-head { max-width: 720px; margin-bottom: var(--space-lg); }
 .section-head.center { margin-inline: auto; text-align: center; }
 .eyebrow {
@@ -622,7 +647,7 @@ select:focus-visible {
 /* ---------- Page header (inner pages) ---------- */
 .page-header {
   padding-block: var(--space-lg);
-  background: linear-gradient(160deg, var(--color-surface-alt), var(--color-bg));
+  background: transparent;
   text-align: center;
 }
 .page-header p { max-width: 60ch; margin-inline: auto; margin-top: 0.75rem; }
